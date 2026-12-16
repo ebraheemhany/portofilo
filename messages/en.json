@@ -1,4 +1,20 @@
 {
+  "meta": {
+    "title": "Ebraheem Hany · Full Stack Developer",
+    "description": "Full Stack Developer in Cairo building SaaS products with Next.js, React, TypeScript, Node.js, Express and PostgreSQL, in Arabic and English.",
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "common": {
+    "present": "Present",
+    "downloadCv": "Download CV",
+    "visitSite": "Visit live site",
+    "skipToContent": "Skip to content",
+    "copy": "Copy",
+    "copied": "Copied"
+  },
   "nav": {
     "home": "Home",
     "about": "About",
@@ -7,60 +23,80 @@
     "contact": "Contact"
   },
   "sidebar": {
-    "role": "Front-End Developer · Giza, EG",
+    "role": "Full Stack Developer",
+    "location": "Cairo, Egypt",
     "status": "Open to work",
-    "viewImage": "View image"
+    "viewImage": "View photo",
+    "closeImage": "Close photo",
+    "toggleTheme": "Switch between light and dark theme",
+    "language": "Change language",
+    "copyright": "© {year} Ebraheem Hany"
   },
-"hero": {
-  "eyebrow": "Front-End Developer, React & Next.js",
-  "title": "I build interfaces that make complex systems feel effortless.",
-  "text": "From an AI-guided routing app that plots live paths on the map, to a solar-analytics dashboard built from raw satellite data, to contributing across a large-scale booking platform — I focus on turning data-heavy, interactive products into interfaces people barely have to think about.",
-  "cta1": "View projects",
-  "cta2": "Get in touch"
-},
-"contact": {
-  "title": "Let's work together",
-  "text": "Open to front-end roles and freelance projects — feel free to reach out and see how we can collaborate.",
-  "cta": "Contact me"
-},
-"about": {
-  "eyebrow": "About",
-  "title": "Front-End Developer crafting modern web experiences.",
-  "subtitle": "A short story of me",
-  "p1": "Frontend Developer specializing in React.js and Next.js, with hands-on experience building scalable, data-driven web applications from scratch. Experienced in developing complex booking platforms, social applications, AI-powered travel solutions,and interactive data-visualization dashboards.",
-  "p2": "Strong focus on building maintainable and responsive interfaces using TypeScript, React, Next.js, Tailwind CSS, Redux, and TanStack Query. Experienced in real-time applications with Socket.io, API integration, authentication flows, map-based interfaces, and handling large or dynamic datasets..",
-  "p3" : "My background in Geographic Information Systems (GIS) strengthens my ability to understand complex data structures and translate them into clear, intuitive user experiences. I approach frontend development by understanding the underlying data   and business logic first, allowing me to build interfaces that remain reliable as applications grow in complexity.",
-  "careerTitle": "Career",
-  "careerSubtitle": "My professional journey",
-  "educationTitle": "Education",
-  "educationSubtitle": "My educational journey"
-},
-"skills": {
-  "eyebrow": "Skills",
-  "title": "What I build with",
-  "subtitle": "Grouped by where each tool fits in the stack",
-  "categories": {
-    "frontend": "Front-end",
-    "backend": "Back-end",
-    "realtime": "Real-time & state",
-    "styling": "Styling",
-    "auth": "Auth & security",
-    "libraries": "Libraries & storage",
-    "tools": "Tools"
-  }
-},
-"contact": {
-  "eyebrow": "Contact",
-  "title": "Say hello, or send a route my way.",
-  "text": "Open to front-end roles and freelance projects — reach out directly or through any of the channels here.",
-  "status": "Open to work",
-  "cta": "Send an email",
-  "labels": {
-    "email": "Email",
-    "phone": "Phone",
-    "github": "GitHub",
-    "linkedin": "LinkedIn"
+  "home": {
+    "title": "I build SaaS products end to end, from the database to the interface.",
+    "text": "Full Stack Developer with 2+ years of experience in Next.js, React, TypeScript, Node.js, Express and PostgreSQL. I own a feature from start to finish: the API, the database, authentication and the interface, in Arabic and English.",
+    "ctaProjects": "View projects",
+    "nowLabel": "Now",
+    "now": "Full Stack Developer at <strong>Branspect</strong>, working on Overa: a business platform for CRM, HR, recruitment and team communication.",
+    "stackLabel": "Core stack",
+    "workTitle": "Selected work",
+    "workText": "A few products I've built and shipped.",
+    "allProjects": "All projects",
+    "experienceTitle": "Experience",
+    "experienceText": "Where I've been building, and what I work on now.",
+    "moreAbout": "More about me",
+    "closeTitle": "Let's work together",
+    "closeText": "Open to full-stack roles and freelance projects. Tell me what you're building.",
+    "closeCta": "Send an email"
+  },
+  "projects": {
+    "title": "Things I've built and shipped",
+    "text": "From a multi-tenant accounting SaaS to a real-time social app: what each project does, and how I built it.",
+    "stack": "Built with",
+    "otherTitle": "More projects",
+    "otherText": "Earlier work."
+  },
+  "about": {
+    "title": "I'm Ebraheem, a full stack developer in Cairo.",
+    "p1": "I have 2+ years of experience building web applications with Next.js, React, TypeScript, Node.js, Express and PostgreSQL. I'm currently at Branspect, working on Overa, a business platform that covers CRM, HR, recruitment and team communication.",
+    "p2": "I also built Mizan, a CRM and accounting SaaS that helps small companies manage clients, deals, invoices and their books, taking it from database design to deployment. I'm comfortable owning a feature end to end: the API, the database, authentication and the interface, in both Arabic and English.",
+    "p3": "I'm self-taught, and I study Geographic Information Systems (GIS) at Ain Shams University alongside work. GIS taught me to understand the data first and build the interface around it.",
+    "factsLabel": "At a glance",
+    "factLocation": "Based in",
+    "factCurrent": "Currently",
+    "factCurrentValue": "Full Stack Developer at Branspect",
+    "factStudy": "Studying",
+    "factStudyValue": "GIS, Ain Shams University",
+    "experienceTitle": "Experience",
+    "educationTitle": "Education"
+  },
+  "skills": {
+    "title": "What I build with",
+    "subtitle": "The languages, frameworks and practices I use day to day, grouped by where they fit.",
+    "categories": {
+      "languages": "Languages",
+      "frontend": "Front-end",
+      "backend": "Back-end",
+      "databases": "Databases",
+      "auth": "Auth & security",
+      "styling": "Styling",
+      "devops": "DevOps & tools",
+      "practices": "Practices",
+      "domains": "Domains",
+      "ai": "AI"
+    }
+  },
+  "contact": {
+    "title": "Let's build something together.",
+    "text": "Open to full-stack roles and freelance projects. Reach out directly or through any of the channels here.",
+    "status": "Open to work",
+    "cta": "Send an email",
+    "labels": {
+      "email": "Email",
+      "phone": "Phone",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "location": "Location"
+    }
   }
 }
-}
-

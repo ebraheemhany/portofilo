@@ -1,123 +1,141 @@
-"use client";
-
-import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Mail, Phone, Copy, Check } from "lucide-react";
+import { ArrowUpRight, Download, Mail, MapPin, Phone } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import { FaLinkedinIn } from "react-icons/fa";
-const channels = [
-  {
-    key: "email",
-    icon: Mail,
-    value: "ebraheemhany2004@gmail.com",
-    href: "mailto:ebraheemhany2004@gmail.com",
-    copyable: true,
-  },
-  {
-    key: "phone",
-    icon: Phone,
-    value: "+20 105 093 1447",
-    href: "tel:+201050931447",
-    copyable: true,
-  },
-  {
-    key: "github",
-    icon: SiGithub,
-    value: "github.com/ebraheemhany",
-    href: "https://github.com/ebraheemhany",
-    copyable: false,
-  },
-  {
-    key: "linkedin",
-    icon: FaLinkedinIn,
-    value: "linkedin.com/in/ebraheem-hany",
-    href: "https://linkedin.com/in/ebraheem-hany-679649349",
-    copyable: false,
-  },
-];
+import type { ComponentType } from "react";
+import { profile } from "@/lib/site";
+import CopyButton from "./CopyButton";
 
-const emailComposeUrl =
-  "https://mail.google.com/mail/?view=cm&fs=1&to=ebraheemhany2004@gmail.com";
+type Channel = {
+  key: "email" | "phone" | "linkedin" | "github" | "location";
+  icon: ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
+  value: string;
+  href?: string;
+  external?: boolean;
+  copyable?: boolean;
+  ltr?: boolean;
+};
 
 export default function ContactSection() {
   const t = useTranslations("contact");
-  const [copied, setCopied] = useState<string | null>(null);
+  const tc = useTranslations("common");
+  const ts = useTranslations("sidebar");
 
-  const handleCopy = async (key: string, value: string) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopied(key);
-      setTimeout(() => setCopied(null), 1500);
-    } catch {
-      // clipboard unavailable — silently ignore
-    }
-  };
+  const channels: Channel[] = [
+    {
+      key: "email",
+      icon: Mail,
+      value: profile.email,
+      href: `mailto:${profile.email}`,
+      copyable: true,
+      ltr: true,
+    },
+    {
+      key: "phone",
+      icon: Phone,
+      value: profile.phone,
+      href: profile.phoneHref,
+      copyable: true,
+      ltr: true,
+    },
+    {
+      key: "linkedin",
+      icon: FaLinkedinIn,
+      value: profile.linkedinLabel,
+      href: profile.linkedin,
+      external: true,
+      ltr: true,
+    },
+    {
+      key: "github",
+      icon: SiGithub,
+      value: profile.githubLabel,
+      href: profile.github,
+      external: true,
+      ltr: true,
+    },
+    { key: "location", icon: MapPin, value: ts("location") },
+  ];
 
   return (
-    <section id="contact" className="px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
-      <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-2 md:gap-10">
+    <section>
+      <div className="shell grid items-start gap-12 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16 lg:py-20">
         <div>
-          <div className="text-amber-400 text-sm font-semibold mb-3">
-            {t("eyebrow")}
-          </div>
-          <h2 className="mb-4 max-w-sm text-2xl font-semibold leading-tight sm:text-3xl">
+          <h1 className="max-w-[16ch] text-[2rem] font-semibold leading-tight tracking-[-0.03em] sm:text-4xl lg:text-[2.75rem]">
             {t("title")}
-          </h2>
-          <p className="text-neutral-400 max-w-sm mb-7">{t("text")}</p>
+          </h1>
+          <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-ink-muted sm:text-lg">
+            {t("text")}
+          </p>
 
-          <div className="inline-flex items-center gap-2 text-xs text-teal-400 border border-teal-500/30 bg-teal-500/10 px-3 py-1.5 rounded-full mb-8">
-            <span className="w-1.5 h-1.5 rounded-full bg-teal-400" />
+          <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-ok/30 bg-ok-bg px-3 py-1 text-xs font-medium text-ok">
+            <span className="size-1.5 rounded-full bg-ok" aria-hidden />
             {t("status")}
-          </div>
+          </p>
 
-          <div>
+          <div className="mt-8 flex flex-wrap gap-3">
             <a
-              href={emailComposeUrl}
+              href={profile.emailCompose}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center rounded-lg bg-amber-400 px-5 py-2.5 text-sm font-medium text-neutral-950 transition-transform hover:-translate-y-0.5"
+              className="btn btn-primary"
             >
+              <Mail aria-hidden />
               {t("cta")}
+            </a>
+            <a href={profile.cv} download className="btn btn-secondary">
+              <Download aria-hidden />
+              {tc("downloadCv")}
             </a>
           </div>
         </div>
 
-        <div className="flex flex-col gap-3">
-          {channels.map(({ key, icon: Icon, value, href, copyable }) => (
-            <div
-              key={key}
-              className="group flex min-w-0 items-center justify-between gap-3 rounded-xl border px-4 py-4 transition-colors theme-border theme-surface hover:border-(--accent-strong) sm:gap-4 sm:px-5"
-            >
-              <a
-                href={href}
-                target={href.startsWith("http") ? "_blank" : undefined}
-                rel={href.startsWith("http") ? "noopener" : undefined}
-                className="flex min-w-0 flex-1 items-center gap-3"
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-(--page-bg) theme-muted">
-                  <Icon size={16} />
+        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface shadow-soft">
+          {channels.map(({ key, icon: Icon, value, href, external, copyable, ltr }) => {
+            const body = (
+              <>
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-surface-2 text-ink-muted transition-colors group-hover:text-brand-ink">
+                  <Icon className="size-4" aria-hidden />
                 </span>
-                <div className="min-w-0">
-                  <div className="text-xs theme-muted">
+                <span className="min-w-0">
+                  <span className="block text-xs text-ink-muted">
                     {t(`labels.${key}`)}
-                  </div>
-                  <div className="text-sm truncate ">{value}</div>
-                </div>
-              </a>
+                  </span>
+                  <span
+                    dir={ltr ? "ltr" : undefined}
+                    className="block truncate text-[15px] font-medium"
+                  >
+                    {value}
+                  </span>
+                </span>
+              </>
+            );
 
-              {copyable && (
-                <button
-                  type="button"
-                  onClick={() => handleCopy(key, value)}
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border theme-border theme-muted transition-colors hover:border-(--accent-strong) hover:text-(--accent-strong)"
-                  aria-label="Copy"
-                >
-                  {copied === key ? <Check size={14} /> : <Copy size={14} />}
-                </button>
-              )}
-            </div>
-          ))}
-        </div>
+            return (
+              <li key={key} className="flex items-center gap-3 px-4 py-3.5 sm:px-5">
+                {href ? (
+                  <a
+                    href={href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                    className="group flex min-w-0 flex-1 items-center gap-4 rounded-lg"
+                  >
+                    {body}
+                  </a>
+                ) : (
+                  <div className="flex min-w-0 flex-1 items-center gap-4">{body}</div>
+                )}
+                {copyable && <CopyButton value={value} />}
+                {external && (
+                  <ArrowUpRight
+                    className="size-4 shrink-0 text-ink-muted rtl:-scale-x-100"
+                    aria-hidden
+                  />
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

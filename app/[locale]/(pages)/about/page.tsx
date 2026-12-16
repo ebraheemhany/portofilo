@@ -1,14 +1,18 @@
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import AboutSection from "@/components/AboutSection";
-import Sidebar from "@/components/Sidebar";
-import React from "react";
 
-export default function AboutPage() {
-  return (
-    <div className="mx-auto flex min-h-screen w-full max-w-[1440px] flex-col lg:flex-row">
-        <Sidebar />
-        <main className="flex-1 min-w-0">
-          <AboutSection />
-        </main>
-    </div>
-  );
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  return { title: t("about") };
+}
+
+export default async function AboutPage({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
+  return <AboutSection />;
 }

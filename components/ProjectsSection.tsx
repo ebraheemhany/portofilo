@@ -1,168 +1,132 @@
-"use client";
-
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { ArrowUpRight } from "lucide-react";
 import {
-  SiNextdotjs,
-  SiTypescript,
-  SiGooglegemini,
-  SiReact,
-  SiSocketdotio,
-  SiPostgresql,
-  SiChartdotjs,
-  SiTailwindcss,
-  SiReactquery,
-  SiExpress,
-  SiJsonwebtokens,
-  SiCloudinary,
-  SiStripe,
-} from "react-icons/si";
-import type { IconType } from "react-icons";
+  otherProjects,
+  pick,
+  projects,
+  type Locale,
+  type Project,
+} from "@/lib/site";
+import ProjectShot from "./ProjectShot";
+import ProjectCard from "./ProjectCard";
 
-type Project = {
-  title: string;
-  description: { en: string; ar: string };
-  image: string;
-  link: string | null;
-  icons: IconType[];
-};
-
-const projects: Project[] = [
-  {
-    title: "Masar",
-    description: {
-      en: "An AI-guided routing app — the agent plots and displays routes directly on the map as you ask for them.",
-      ar: "تطبيق توجيه مدعوم بالذكاء الاصطناعي — الوكيل بيرسم المسارات على الخريطة لحظيًا مع كل طلب.",
-    },
-    image: "/masar_image.png",
-    link: "https://masar-olive.vercel.app/en",
-    icons: [SiNextdotjs, SiTypescript, SiReact, SiTailwindcss, SiGooglegemini],
-  },
-  {
-    title: "Yalla Book",
-    description: {
-      en: "A full-stack social platform with real-time chat and a custom Node.js/PostgreSQL backend.",
-      ar: "منصة اجتماعية متكاملة بشات لحظي وباك إند مخصص بـ Node.js وPostgreSQL.",
-    },
-    image: "/yalla_image.png",
-    link: "https://social-app-8jsk.vercel.app/",
-    icons: [
-      SiReact,
-      SiNextdotjs,
-      SiTypescript,
-      SiTailwindcss,
-      SiReactquery,
-      SiSocketdotio,
-      SiExpress,
-      SiPostgresql,
-      SiJsonwebtokens,
-      SiCloudinary,
-    ],
-  },
-  {
-    title: "Solar GIS Dashboard",
-    description: {
-      en: "A graduation project visualizing satellite-based solar data through interactive charts.",
-      ar: "مشروع تخرّج بيعرض بيانات طاقة شمسية من أقمار صناعية في شكل رسوم بيانية تفاعلية.",
-    },
-    image: "/dash_image.png",
-    link: "https://solar-two-lovat.vercel.app/",
-    icons: [SiReact, SiTypescript, SiChartdotjs, SiTailwindcss],
-  },
-  {
-    title: "Hospital Management Site",
-    description: {
-      en: "A complete system for managing a clinic's day-to-day operations.",
-      ar: "نظام متكامل لإدارة العمليات اليومية لعيادة طبية.",
-    },
-    image: "/hospitall_image.png",
-    link: "https://hospitall-eo6m.vercel.app/",
-    icons: [SiReact, SiTypescript, SiTailwindcss],
-  },
-  {
-    title: "Smart Devices Store",
-    description: {
-      en: "An e-commerce platform for smart devices and mobiles, with a full cart and checkout flow integrating Stripe and Paymob.",
-      ar: "منصة تجارة إلكترونية للأجهزة الذكية والموبايلات، بعربة تسوق ونظام دفع متكامل عن طريق Stripe وPaymob.",
-    },
-    image: "/reda_image.png",
-    link: "https://reda-e-commerce.vercel.app/",
-    icons: [SiNextdotjs, SiTypescript, SiTailwindcss, SiStripe],
-  },
-];
-
-export default function ProjectsSection() {
-  const locale = useLocale() as "en" | "ar";
+function ProjectCase({
+  project,
+  priority,
+}: {
+  project: Project;
+  priority: boolean;
+}) {
+  const locale = useLocale() as Locale;
+  const t = useTranslations("projects");
+  const tc = useTranslations("common");
+  const title = pick(project.title, locale);
 
   return (
-    <section
-      id="projects"
-      className="border-b px-5 py-12 theme-border sm:px-8 lg:px-12 lg:py-16"
+    <article
+      id={project.slug}
+      className="shot-host grid scroll-mt-8 gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-12"
     >
-      <h2 className="text-2xl font-semibold mb-2">Projects</h2>
-      <p className="theme-muted text-sm mb-8">
-        {locale === "ar"
-          ? "شوية مشاريع اشتغلت عليها"
-          : "A few things I've built"}
-      </p>
-
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
-        {projects.map((project) => {
-          const Card = (
-            <div className="group relative rounded-2xl border theme-border theme-surface overflow-hidden transition-colors hover:border-(--accent-strong)">
-              <div
-                className="h-48 w-full bg-(--surface-hover) bg-no-repeat bg-top sm:h-56
-                           group-hover:bg-bottom
-                           transition-[background-position] duration-[4000ms] ease-in-out"
-                style={{
-                  backgroundImage: `url(${project.image})`,
-                  backgroundSize: "100% auto",
-                }}
-              />
-              <div className="absolute top-3 end-3 flex items-center gap-1 rounded-full bg-(--surface) backdrop-blur px-2.5 py-1 text-[11px] theme-muted opacity-0 group-hover:opacity-100 transition-opacity">
-                {project.link
-                  ? locale === "ar"
-                    ? "معاينة حية"
-                    : "Live preview"
-                  : locale === "ar"
-                    ? "قريبًا"
-                    : "Coming soon"}
-              </div>
-
-              <div className="p-4 sm:p-6">
-                <h3 className="mb-2 break-words text-lg font-semibold">
-                  {project.title}
-                </h3>
-                <p className="mb-4 break-words text-sm theme-muted">
-                  {project.description[locale]}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {project.icons.map((Icon, i) => (
-                    <span
-                      key={i}
-                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border bg-(--page-bg) text-(--text-main) theme-border"
-                    >
-                      <Icon size={14} />
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          );
-
-          return project.link ? (
-            <a
-              key={project.title}
-              href={project.link}
-              target="_blank"
-              rel="noopener"
-            >
-              {Card}
-            </a>
-          ) : (
-            <div key={project.title}>{Card}</div>
-          );
-        })}
+      <div className="lg:sticky lg:top-8 lg:self-start">
+        <ProjectShot
+          project={project}
+          priority={priority}
+          sizes="(min-width: 1024px) 560px, 100vw"
+        />
       </div>
-    </section>
+
+      <div className="min-w-0">
+        <h2 className="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">
+          {title}
+        </h2>
+        <p className="mt-1 text-sm text-ink-muted">{project.kind[locale]}</p>
+        <p className="mt-4 text-base leading-relaxed">
+          {project.summary[locale]}
+        </p>
+
+        {project.highlights && (
+          <ul className="mt-5 space-y-2.5 text-[15px] leading-relaxed text-ink-muted">
+            {project.highlights[locale].map((point) => (
+              <li key={point} className="flex gap-3">
+                <span
+                  className="mt-[0.7em] h-px w-3 shrink-0 bg-brand-ink"
+                  aria-hidden
+                />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <h3 className="mt-6 text-xs font-medium text-ink-muted">{t("stack")}</h3>
+        <ul className="mt-2 flex flex-wrap gap-1.5">
+          {project.stack.map((item) => (
+            <li key={pick(item, locale)} className="chip">
+              {pick(item, locale)}
+            </li>
+          ))}
+        </ul>
+
+        <a
+          href={project.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-secondary mt-7"
+        >
+          <span className="sr-only">{title}: </span>
+          {tc("visitSite")}
+          <ArrowUpRight className="rtl:-scale-x-100" aria-hidden />
+        </a>
+      </div>
+    </article>
+  );
+}
+
+export default function ProjectsSection() {
+  const t = useTranslations("projects");
+
+  return (
+    <>
+      <section className="border-b border-line">
+        <div className="shell py-12 sm:py-16 lg:py-20">
+          <header className="max-w-2xl">
+            <h1 className="text-[2rem] font-semibold leading-tight tracking-[-0.03em] sm:text-4xl lg:text-[2.75rem]">
+              {t("title")}
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
+              {t("text")}
+            </p>
+          </header>
+
+          <div className="mt-14 flex flex-col divide-y divide-line">
+            {projects.map((project, index) => (
+              <div
+                key={project.slug}
+                className="py-12 first:pt-0 last:pb-0 lg:py-16"
+              >
+                <ProjectCase project={project} priority={index === 0} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="other-title">
+        <div className="shell py-14 lg:py-20">
+          <h2
+            id="other-title"
+            className="text-2xl font-semibold tracking-tight"
+          >
+            {t("otherTitle")}
+          </h2>
+          <p className="mt-2 text-ink-muted">{t("otherText")}</p>
+          <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2">
+            {otherProjects.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

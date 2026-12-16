@@ -1,108 +1,130 @@
-"use client";
-
 import { useLocale, useTranslations } from "next-intl";
-
-const career = [
-  {
-    company: "Blitz Armada",
-    period: "Jun 2025 – Jul 2026",
-    initials: "BA",
-    points: {
-      en: [
-        "Worked across all features of Layaly El Qahera, a large-scale car and hotel booking platform.",
-        "Collaborated within a team on a production codebase, contributing to both new features and fixes.",
-      ],
-      ar: [
-        "اشتغلت على كل مميزات مشروع Layaly El Qahera، منصة كبيرة لحجز السيارات والفنادق.",
-        "اشتغلت جوا فريق على كود بروداكشن فعلي، وساهمت في مميزات جديدة وإصلاحات.",
-      ],
-    },
-  },
-];
-
-const education = [
-  {
-    institution: "Ain Shams University",
-    period: "Expected 2026",
-    initials: "AS",
-    detail: {
-      en: "Faculty of Arts – Department of Geographic Information Systems (GIS)",
-      ar: "كلية الآداب – قسم نظم المعلومات الجغرافية (GIS)",
-    },
-  },
-];
+import { Download } from "lucide-react";
+import { education, experience, profile, type Locale } from "@/lib/site";
 
 export default function AboutSection() {
   const t = useTranslations("about");
-  const locale = useLocale() as "en" | "ar";
+  const ts = useTranslations("sidebar");
+  const tc = useTranslations("common");
+  const locale = useLocale() as Locale;
+
+  const facts = [
+    { label: t("factLocation"), value: ts("location") },
+    { label: t("factCurrent"), value: t("factCurrentValue") },
+    { label: t("factStudy"), value: t("factStudyValue") },
+  ];
 
   return (
-    <section id="about" className="border-b px-5 py-12 theme-border sm:px-8 lg:px-12 lg:py-16">
-      <div className="eyebrow theme-accent text-sm font-semibold mb-1">
-        {t("eyebrow")}
-      </div>
-      <h2 className="mb-2 text-2xl font-semibold leading-snug sm:text-3xl">{t("title")}</h2>
-      <p className="theme-muted text-sm mb-6">{t("subtitle")}</p>
-
-      <div className="flex flex-col gap-4 max-w-3xl text-[15px] leading-relaxed">
-        <p>{t("p1")}</p>
-        <p>{t("p2")}</p>
-        <p>{t("p3")}</p>
-      </div>
-
-      <div className="mt-14">
-        <h3 className="text-xl font-semibold mb-1">{t("careerTitle")}</h3>
-        <p className="theme-muted text-sm mb-6">{t("careerSubtitle")}</p>
-
-        <div className="flex flex-col gap-4">
-          {career.map((job) => (
-            <div
-              key={job.company}
-              className="flex min-w-0 gap-3 rounded-lg border border-s-2 border-s-(--accent-strong) p-4 text-(--text-main) transition-colors theme-border theme-surface sm:gap-4 sm:p-5"
-            >
-              <div className="w-11 h-11 shrink-0 rounded-lg bg-(--page-bg) theme-border border flex items-center justify-center text-sm font-semibold">
-                {job.initials}
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-baseline gap-2 flex-wrap">
-                  <h4 className="font-semibold">{job.company}</h4>
-                  <span className="theme-muted text-xs">{job.period}</span>
-                </div>
-                <ul className="theme-muted mt-2 list-disc space-y-1 ps-5 text-sm marker:text-(--accent-strong)">
-                  {job.points[locale].map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              </div>
+    <>
+      {/* Story */}
+      <section className="border-b border-line">
+        <div className="shell grid gap-12 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-16 lg:py-20">
+          <div>
+            <h1 className="max-w-[22ch] text-[2rem] font-semibold leading-tight tracking-[-0.03em] sm:text-4xl lg:text-[2.75rem]">
+              {t("title")}
+            </h1>
+            <div className="mt-8 flex max-w-[65ch] flex-col gap-5 text-base leading-relaxed sm:text-[17px]">
+              <p>{t("p1")}</p>
+              <p className="text-ink-muted">{t("p2")}</p>
+              <p className="text-ink-muted">{t("p3")}</p>
             </div>
-          ))}
-        </div>
-      </div>
+          </div>
 
-      <div className="mt-14">
-        <h3 className="text-xl font-semibold mb-1">{t("educationTitle")}</h3>
-        <p className="theme-muted text-sm mb-6">{t("educationSubtitle")}</p>
-
-        <div className="flex flex-col gap-4">
-          {education.map((edu) => (
-            <div
-              key={edu.institution}
-              className="flex min-w-0 gap-3 rounded-lg border border-s-2 border-s-(--accent-strong) p-4 text-(--text-main) transition-colors theme-border theme-surface sm:gap-4 sm:p-5"
-            >
-              <div className="w-11 h-11 shrink-0 rounded-lg bg-(--page-bg) theme-border border flex items-center justify-center text-sm font-semibold">
-                {edu.initials}
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-baseline gap-2 flex-wrap">
-                  <h4 className="font-semibold">{edu.institution}</h4>
-                  <span className="theme-muted text-xs">{edu.period}</span>
+          <aside aria-label={t("factsLabel")} className="lg:pt-3">
+            <dl className="divide-y divide-line border-y border-line">
+              {facts.map((fact) => (
+                <div key={fact.label} className="py-4">
+                  <dt className="text-xs font-medium text-ink-muted">
+                    {fact.label}
+                  </dt>
+                  <dd className="mt-1 text-[15px]">{fact.value}</dd>
                 </div>
-                <p className="theme-muted mt-2 text-sm">{edu.detail[locale]}</p>
-              </div>
-            </div>
-          ))}
+              ))}
+            </dl>
+            <a href={profile.cv} download className="btn btn-secondary mt-6 w-full">
+              <Download aria-hidden />
+              {tc("downloadCv")}
+            </a>
+          </aside>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* Experience */}
+      <section className="border-b border-line" aria-labelledby="experience-title">
+        <div className="shell py-14 lg:py-20">
+          <h2
+            id="experience-title"
+            className="text-2xl font-semibold tracking-tight sm:text-3xl"
+          >
+            {t("experienceTitle")}
+          </h2>
+
+          <ol className="mt-10 border-b border-line">
+            {experience.map((job) => (
+              <li
+                key={job.company}
+                className="grid gap-x-12 gap-y-3 border-t border-line py-8 md:grid-cols-[11rem_minmax(0,1fr)]"
+              >
+                <p className="text-sm tabular-nums text-ink-muted md:pt-1">
+                  {job.period ? (
+                    job.period[locale]
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 font-medium text-ok">
+                      <span className="size-1.5 rounded-full bg-ok" aria-hidden />
+                      {tc("present")}
+                    </span>
+                  )}
+                </p>
+                <div className="min-w-0">
+                  <h3 className="text-lg font-semibold tracking-tight">
+                    {job.role[locale]}
+                    <span className="font-normal text-ink-muted"> · {job.company}</span>
+                  </h3>
+                  {job.product && (
+                    <p className="mt-1 text-sm text-ink-muted">
+                      {job.product[locale]}
+                    </p>
+                  )}
+                  <ul className="mt-5 max-w-[72ch] space-y-2.5 text-[15px] leading-relaxed text-ink-muted">
+                    {job.points[locale].map((point) => (
+                      <li key={point} className="flex gap-3">
+                        <span
+                          className="mt-[0.7em] h-px w-3 shrink-0 bg-brand-ink"
+                          aria-hidden
+                        />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Education */}
+      <section aria-labelledby="education-title">
+        <div className="shell py-14 lg:py-20">
+          <h2
+            id="education-title"
+            className="text-2xl font-semibold tracking-tight sm:text-3xl"
+          >
+            {t("educationTitle")}
+          </h2>
+          <div className="mt-10 grid gap-x-12 gap-y-3 border-y border-line py-8 md:grid-cols-[11rem_minmax(0,1fr)]">
+            <span className="hidden md:block" aria-hidden />
+            <div>
+              <h3 className="text-lg font-semibold tracking-tight">
+                {education.institution[locale]}
+              </h3>
+              <p className="mt-1 text-[15px] text-ink-muted">
+                {education.detail[locale]}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
