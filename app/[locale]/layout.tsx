@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Alexandria, Mona_Sans } from "next/font/google";
+import { IBM_Plex_Sans_Arabic, Mona_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import {
@@ -19,11 +19,12 @@ const mona = Mona_Sans({
   display: "swap",
 });
 
-// Alexandria carries the Arabic script; Latin words inside Arabic text
-// still render in Mona Sans because it comes first in the font stack.
-const alexandria = Alexandria({
+// IBM Plex Sans Arabic carries the Arabic script; Latin words inside
+// Arabic text still render in Mona Sans because it comes first in the stack.
+const arabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
-  variable: "--font-alexandria",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-arabic",
   display: "swap",
 });
 
@@ -79,7 +80,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
-      className={`${mona.variable} ${alexandria.variable}`}
+      className={`${mona.variable} ${arabic.variable}`}
       suppressHydrationWarning
     >
       <body>

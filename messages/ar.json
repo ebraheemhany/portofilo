@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Ebraheem Hany · مطوّر Full Stack",
-    "description": "مطوّر Full Stack من القاهرة يبني منتجات SaaS باستخدام Next.js، React، TypeScript، Node.js، Express و PostgreSQL، بالعربية والإنجليزية.",
+    "title": "Ebraheem Hany · مطوّر Full Stack",
+    "description": "مطوّر Full Stack من القاهرة يبني منتجات SaaS باستخدام Next.js، React، TypeScript، Node.js، Express و PostgreSQL، بالعربية والإنجليزية.",
     "about": "نبذة",
     "skills": "المهارات",
     "projects": "المشاريع",
@@ -23,7 +23,7 @@
     "contact": "تواصل"
   },
   "sidebar": {
-    "role": "مطوّر Full Stack",
+    "role": "مطوّر Full Stack",
     "location": "القاهرة، مصر",
     "status": "متاح للعمل",
     "viewImage": "عرض الصورة",
@@ -34,10 +34,10 @@
   },
   "home": {
     "title": "أبني منتجات SaaS متكاملة، من قاعدة البيانات حتى الواجهة.",
-    "text": "مطوّر Full Stack بخبرة تزيد على عامين في Next.js، React، TypeScript، Node.js، Express و PostgreSQL. أتولّى الميزة من بدايتها لنهايتها: الـ API وقاعدة البيانات والمصادقة والواجهة، بالعربية والإنجليزية.",
+    "text": "مطوّر Full Stack بخبرة تزيد على عامين في Next.js، React، TypeScript، Node.js، Express و PostgreSQL. أتولّى الميزة من بدايتها لنهايتها: الـ API وقاعدة البيانات والمصادقة والواجهة، بالعربية والإنجليزية.",
     "ctaProjects": "تصفّح المشاريع",
     "nowLabel": "حاليًا",
-    "now": "مطوّر Full Stack في <strong>Branspect</strong>، أعمل على Overa: منصة أعمال تجمع إدارة العملاء والموارد البشرية والتوظيف وتواصل الفرق.",
+    "now": "مطوّر Full Stack في <strong>Branspect</strong>، أعمل على Overa: منصة أعمال تجمع إدارة العملاء والموارد البشرية والتوظيف وتواصل الفرق.",
     "stackLabel": "الأدوات الأساسية",
     "workTitle": "أعمال مختارة",
     "workText": "بعض المنتجات التي بنيتها وأطلقتها.",
@@ -46,7 +46,7 @@
     "experienceText": "أين عملت، وعلى ماذا أعمل الآن.",
     "moreAbout": "المزيد عني",
     "closeTitle": "لنعمل معًا",
-    "closeText": "متاح لوظائف Full Stack ومشاريع العمل الحر. أخبرني بما تعمل عليه.",
+    "closeText": "متاح لوظائف Full Stack ومشاريع العمل الحر. أخبرني بما تعمل عليه.",
     "closeCta": "أرسل بريدًا إلكترونيًا"
   },
   "projects": {
@@ -57,14 +57,14 @@
     "otherText": "أعمال سابقة."
   },
   "about": {
-    "title": "أنا إبراهيم، مطوّر Full Stack من القاهرة.",
+    "title": "أنا إبراهيم، مطوّر Full Stack من القاهرة.",
     "p1": "لديّ خبرة تزيد على عامين في بناء تطبيقات الويب باستخدام Next.js، React، TypeScript، Node.js، Express و PostgreSQL. أعمل حاليًا في Branspect على Overa، منصة أعمال تشمل إدارة العملاء والموارد البشرية والتوظيف وتواصل الفرق.",
     "p2": "بنيت أيضًا Mizan، نظام CRM ومحاسبة SaaS يساعد الشركات الصغيرة على إدارة العملاء والصفقات والفواتير وحساباتها، من تصميم قاعدة البيانات حتى النشر. أتولّى الميزة كاملة بثقة: الـ API وقاعدة البيانات والمصادقة والواجهة، بالعربية والإنجليزية.",
     "p3": "تعلّمت البرمجة ذاتيًا، وأدرس نظم المعلومات الجغرافية (GIS) في جامعة عين شمس بجانب عملي. علّمتني الـ GIS أن أفهم البيانات أولًا ثم أبني الواجهة حولها.",
     "factsLabel": "باختصار",
     "factLocation": "المدينة",
     "factCurrent": "حاليًا",
-    "factCurrentValue": "مطوّر Full Stack في Branspect",
+    "factCurrentValue": "مطوّر Full Stack في Branspect",
     "factStudy": "الدراسة",
     "factStudyValue": "نظم المعلومات الجغرافية، جامعة عين شمس",
     "experienceTitle": "الخبرة العملية",
@@ -88,7 +88,7 @@
   },
   "contact": {
     "title": "لنبنِ شيئًا معًا.",
-    "text": "متاح لوظائف Full Stack ومشاريع العمل الحر. تواصل معي مباشرة أو عبر أي من القنوات هنا.",
+    "text": "متاح لوظائف Full Stack ومشاريع العمل الحر. تواصل معي مباشرة أو عبر أي من القنوات هنا.",
     "status": "متاح للعمل",
     "cta": "أرسل بريدًا إلكترونيًا",
     "labels": {

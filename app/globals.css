@@ -68,8 +68,8 @@
 }
 
 @theme inline {
-	--font-sans: var(--font-mona), var(--font-alexandria), ui-sans-serif, system-ui, sans-serif;
-	--font-heading: var(--font-mona), var(--font-alexandria), ui-sans-serif, system-ui, sans-serif;
+	--font-sans: var(--font-mona), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+	--font-heading: var(--font-mona), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
 
 	--color-canvas: var(--canvas);
 	--color-surface: var(--surface);
@@ -121,7 +121,7 @@
 	}
 
 	html {
-		font-family: var(--font-mona), var(--font-alexandria), ui-sans-serif, system-ui, sans-serif;
+		font-family: var(--font-mona), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
 		text-rendering: optimizeLegibility;
@@ -139,10 +139,10 @@
 	/*
 	 * Arabic pages: name "Mona Sans" without its metric fallback. That fallback
 	 * is local Arial, which has Arabic glyphs and would swallow the Arabic
-	 * text before Alexandria gets a chance. Latin words still use Mona Sans.
+	 * text before IBM Plex Sans Arabic gets a chance. Latin words still use Mona Sans.
 	 */
 	html:lang(ar) {
-		font-family: "Mona Sans", var(--font-alexandria), ui-sans-serif, system-ui, sans-serif;
+		font-family: "Mona Sans", var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
 	}
 
 	/* Arabic script needs taller lines and must never be letter-spaced */
@@ -343,4 +343,17 @@
 
 .mobile-nav::-webkit-scrollbar {
 	display: none;
+}
+
+/*
+ * Arabic headings: the Latin display settings (tight leading) crowd Arabic,
+ * whose dots and descenders need room between lines. Left outside any
+ * @layer on purpose, so it wins over the leading utilities on each heading.
+ */
+html:lang(ar) :is(h1, h2) {
+	line-height: 1.45;
+}
+
+html:lang(ar) h3 {
+	line-height: 1.6;
 }

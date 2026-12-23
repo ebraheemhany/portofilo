@@ -261,7 +261,7 @@ export type Job = {
 export const experience: Job[] = [
   {
     company: "Branspect",
-    role: { en: "Full Stack Developer", ar: "مطوّر Full Stack" },
+    role: { en: "Full Stack Developer", ar: "مطوّر Full Stack" },
     period: null,
     product: {
       en: "Overa: multi-tenant SaaS business platform (CRM, HR, ATS, Tasks, Chat, Meetings)",
