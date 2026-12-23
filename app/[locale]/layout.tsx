@@ -10,6 +10,7 @@ import {
 import { ThemeProvider } from "next-themes";
 import { routing } from "@/i18n/routing";
 import { profile } from "@/lib/site";
+import { ogImageFor } from "@/lib/seo";
 import "../globals.css";
 
 const mona = Mona_Sans({
@@ -39,6 +40,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
+  const image = ogImageFor(locale, t("title"));
 
   return {
     metadataBase: new URL(profile.siteUrl),
@@ -51,11 +53,14 @@ export async function generateMetadata({
       title: t("title"),
       description: t("description"),
       locale: locale === "ar" ? "ar_EG" : "en_US",
+      alternateLocale: locale === "ar" ? "en_US" : "ar_EG",
+      images: [image],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: t("title"),
       description: t("description"),
+      images: [image],
     },
   };
 }

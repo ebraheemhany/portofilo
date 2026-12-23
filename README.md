@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ebraheem Hany · Portfolio
 
-## Getting Started
+Personal portfolio of Ebraheem Hany, Full Stack Developer in Cairo.
+Live at **[portofilo-six.vercel.app](https://portofilo-six.vercel.app/en)**, in English and Arabic (RTL), with light and dark themes.
 
-First, run the development server:
+## Stack
+
+- [Next.js 16](https://nextjs.org) (App Router), React 19, TypeScript
+- [next-intl](https://next-intl.dev) for English / Arabic routing and messages
+- Tailwind CSS 4, shadcn/ui (Base UI), lucide-react and react-icons
+- next-themes for light / dark mode
+- Deployed on Vercel; every page is prerendered as static HTML
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | Where |
+| --- | --- |
+| Projects, experience, education, skills, contact links | [`lib/site.ts`](lib/site.ts) |
+| Interface text in each language | [`messages/en.json`](messages/en.json), [`messages/ar.json`](messages/ar.json) |
+| Pages | [`app/[locale]/(pages)/`](app/[locale]/(pages)) |
+| Sections and components | [`components/`](components) |
+| Colors, fonts and shared styles | [`app/globals.css`](app/globals.css) |
+| Canonical URLs, hreflang and share images | [`lib/seo.ts`](lib/seo.ts), [`app/sitemap.ts`](app/sitemap.ts), [`app/robots.ts`](app/robots.ts) |
+| Locale routing | [`i18n/`](i18n), [`proxy.ts`](proxy.ts) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Adding a project
 
-## Learn More
+Add an entry to `projects` (or `otherProjects`) in `lib/site.ts`, with its screenshot in `public/`.
+Each project's text has an `en` and an `ar` version.
 
-To learn more about Next.js, take a look at the following resources:
+### Updating the CV
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Replace `public/Ebraheem_Hany_CV.pdf`; every "Download CV" button points to it.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Share images
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`public/og-en.png` and `public/og-ar.png` (1200×630) are the previews shown when the site is shared on LinkedIn, WhatsApp or X.
+Regenerate them if the headline or role changes.
